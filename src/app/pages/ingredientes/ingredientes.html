@@ -1,0 +1,222 @@
+
+<div class="container mt-5 mb-5">
+
+  <!-- TITULO -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Administración de ingredientes</h2>
+    <p class="text-muted">
+      Consulta y administra los ingredientes del restaurante.
+    </p>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">
+        {{ ingredienteSeleccionadoId ? 'Editar ingrediente' : 'Registrar nuevo ingrediente' }}
+      </h5>
+    </div>
+
+    <div class="card-body">
+
+      <form
+        #formIngrediente="ngForm"
+        (ngSubmit)="ingredienteSeleccionadoId ? actualizarIngrediente() : registrarIngrediente()">
+
+        <div class="row">
+
+          <!-- NOMBRE -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">
+              Nombre del ingrediente
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="nombre"
+              [(ngModel)]="nuevoIngrediente.nombre"
+              placeholder="Ejemplo: Papa"
+              required>
+          </div>
+
+          <!-- DESCRIPCION -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">
+              Descripción
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="descripcion"
+              [(ngModel)]="nuevoIngrediente.descripcion"
+              placeholder="Descripción del ingrediente"
+              required>
+          </div>
+
+          <!-- PRECIO -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">
+              Precio
+            </label>
+
+            <input
+              type="number"
+              class="form-control"
+              name="precio"
+              [(ngModel)]="nuevoIngrediente.precio"
+              placeholder="Ejemplo: 5000"
+              min="0"
+              required>
+          </div>
+
+          <!-- UNIDAD -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">
+              Unidad de medida
+            </label>
+
+            <select
+              class="form-select"
+              name="unidad"
+              [(ngModel)]="nuevoIngrediente.unidad"
+              required>
+
+              <option value="" disabled>
+                Selecciona una unidad
+              </option>
+
+              <option value="kg">Kilogramos (kg)</option>
+              <option value="g">Gramos (g)</option>
+              <option value="litros">Litros</option>
+              <option value="ml">Mililitros (ml)</option>
+              <option value="unidades">Unidades</option>
+
+            </select>
+          </div>
+
+        </div>
+
+        <!-- BOTONES -->
+        <div class="text-end">
+
+          <button
+            *ngIf="!ingredienteSeleccionadoId"
+            type="submit"
+            class="btn btn-primary px-4"
+            [disabled]="formIngrediente.invalid">
+            Registrar ingrediente
+          </button>
+
+          <button
+            *ngIf="ingredienteSeleccionadoId"
+            type="submit"
+            class="btn btn-success px-4"
+            [disabled]="formIngrediente.invalid">
+            Actualizar ingrediente
+          </button>
+
+          <button
+            *ngIf="ingredienteSeleccionadoId"
+            type="button"
+            class="btn btn-secondary ms-2"
+            (click)="cancelarEdicion()">
+            Cancelar
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- TABLA DE INGREDIENTES -->
+  <div class="card shadow-sm border-0">
+
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Listado de ingredientes</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover table-bordered align-middle">
+
+          <thead class="table-light">
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Unidad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- INGREDIENTES REGISTRADOS -->
+            <tr *ngFor="let ingrediente of ingredientes()">
+
+              <td>{{ ingrediente.nombre }}</td>
+
+              <td>{{ ingrediente.descripcion }}</td>
+
+              <td>
+                {{ ingrediente.precio | currency:'COP':'symbol-narrow':'1.0-0' }}
+              </td>
+
+              <td>{{ ingrediente.unidad }}</td>
+
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="ingrediente.activo ? 'bg-success' : 'bg-secondary'">
+                  {{ ingrediente.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+
+              <!-- ACCIONES -->
+              <td>
+
+                <button
+                  type="button"
+                  class="btn btn-warning btn-sm me-2"
+                  [disabled]="!ingrediente.activo"
+                  (click)="seleccionarIngrediente(ingrediente)">
+                  Editar
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  [disabled]="!ingrediente.activo"
+                  (click)="eliminarIngrediente(ingrediente._id)">
+                  Desactivar
+                </button>
+
+              </td>
+
+            </tr>
+
+            <!-- MENSAJE CUANDO NO HAY INGREDIENTES -->
+            <tr *ngIf="ingredientes().length === 0">
+              <td colspan="6" class="text-center text-muted py-4">
+                No hay ingredientes registrados.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

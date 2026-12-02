@@ -1,0 +1,151 @@
+
+<div class="container mt-4">
+
+  <div class="text-center mb-4">
+    <h1 class="fw-bold">Administración de categorías</h1>
+    <p class="text-muted">Gestiona las categorías del restaurante</p>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-body">
+
+      <!-- REGISTRAR CATEGORÍA -->
+      <div class="mb-4">
+        <h5>Registrar nueva categoría</h5>
+
+        <div class="mb-3">
+          <label class="form-label">Nombre de la categoría</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Ejemplo: Postres"
+            [(ngModel)]="nombreNuevo"
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Descripción de la categoría"
+            [(ngModel)]="descripcionNueva"
+          >
+        </div>
+
+        <button
+          class="btn btn-primary"
+          [disabled]="!nombreNuevo.trim() || !descripcionNueva.trim()"
+          (click)="registrarCategoria(nombreNuevo, descripcionNueva)"
+        >
+          + Registrar categoría
+        </button>
+      </div>
+
+      <hr>
+
+      <!-- EDITAR CATEGORÍA -->
+      @if (categoriaEditando()) {
+        <div class="card border-primary mb-4">
+          <div class="card-body">
+
+            <h5>Editar categoría</h5>
+
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="nombreEditar"
+              >
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Descripción</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="descripcionEditar"
+              >
+            </div>
+
+            <button
+              class="btn btn-success me-2"
+              (click)="actualizarCategoria()"
+            >
+              Guardar cambios
+            </button>
+
+            <button
+              class="btn btn-secondary"
+              (click)="cancelarEdicion()"
+            >
+              Cancelar
+            </button>
+
+          </div>
+        </div>
+      }
+
+      <!-- LISTADO DE CATEGORÍAS -->
+      <h5>Listado de categorías</h5>
+
+      @if (categorias().length > 0) {
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover table-bordered">
+
+            <thead class="table-dark">
+              <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (categoria of categorias(); track categoria._id) {
+                <tr>
+                  <td>{{ categoria.name }}</td>
+                  <td>{{ categoria.description }}</td>
+
+                  <td>
+                    @if (categoria.activo === false) {
+                      <span class="badge bg-danger">Inactiva</span>
+                    } @else {
+                      <span class="badge bg-success">Activa</span>
+                    }
+                  </td>
+
+                  <td>
+                    <button
+                      class="btn btn-warning btn-sm me-2"
+                      (click)="seleccionarCategoria(categoria)"
+                    >
+                      Editar
+                    </button>
+
+                    @if (categoria.activo !== false) {
+                      <button
+                        class="btn btn-danger btn-sm"
+                        (click)="eliminarCategoria(categoria._id)"
+                      >
+                        Desactivar
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+
+          </table>
+        </div>
+
+      } @else {
+        <p class="text-center">No hay categorías registradas.</p>
+      }
+
+    </div>
+  </div>
+</div>

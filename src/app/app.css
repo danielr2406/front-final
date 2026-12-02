@@ -1,0 +1,89 @@
+
+/* ESTILO GENERAL */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f3f5f9;
+  font-family: Arial, sans-serif;
+  color: #263445;
+}
+
+/* BARRA DE NAVEGACIÓN */
+.navbar {
+  background: linear-gradient(135deg, #172b4d, #245b83);
+  padding: 16px 30px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+  font-size: 21px;
+  color: white;
+}
+
+.navbar-nav {
+  gap: 12px;
+}
+
+.nav-link {
+  color: #dce8f2 !important;
+  font-weight: 600;
+  padding: 10px 14px !important;
+  border-radius: 7px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-link.active {
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* CONTENIDO PRINCIPAL */
+.contenido-principal {
+  flex: 1;
+  width: 100%;
+  padding-bottom: 30px;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+  background-color: #172b4d;
+  color: white;
+  padding: 25px 15px;
+  margin-top: auto;
+}
+
+.footer h6 {
+  margin-bottom: 8px;
+}
+
+.footer p {
+  color: #dce8f2;
+  margin-bottom: 8px;
+}
+
+.footer small {
+  color: #aebfd0;
+}
+
+/* DISEÑO PARA CELULARES */
+@media (max-width: 991px) {
+  .navbar {
+    padding: 14px 18px;
+  }
+
+  .navbar-nav {
+    gap: 4px;
+    margin-top: 15px;
+  }
+
+  .nav-link {
+    padding: 10px !important;
+  }
+}

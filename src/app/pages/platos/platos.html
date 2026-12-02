@@ -1,0 +1,252 @@
+
+<div class="container mt-5 mb-5">
+
+  <!-- TITULO -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Administración de platos</h2>
+    <p class="text-muted">
+      Registra, consulta y administra los platos del restaurante.
+    </p>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">
+        {{ platoSeleccionadoId ? 'Editar plato' : 'Registrar nuevo plato' }}
+      </h5>
+    </div>
+
+    <div class="card-body">
+
+      <form
+        #formPlato="ngForm"
+        (ngSubmit)="platoSeleccionadoId ? actualizarPlato() : registrarPlato()">
+
+        <div class="row">
+
+          <!-- NOMBRE -->
+          <div class="col-md-6 mb-3">
+
+            <label class="form-label fw-bold">
+              Nombre del plato
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="nombre"
+              [(ngModel)]="nuevoPlato.nombre"
+              placeholder="Ejemplo: Bandeja Paisa"
+              required>
+
+          </div>
+
+          <!-- DESCRIPCION -->
+          <div class="col-md-6 mb-3">
+
+            <label class="form-label fw-bold">
+              Descripción
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="descripcion"
+              [(ngModel)]="nuevoPlato.descripcion"
+              placeholder="Descripción del plato"
+              required>
+
+          </div>
+
+          <!-- PRECIO -->
+          <div class="col-md-6 mb-3">
+
+            <label class="form-label fw-bold">
+              Precio
+            </label>
+
+            <input
+              type="number"
+              class="form-control"
+              name="precio"
+              [(ngModel)]="nuevoPlato.precio"
+              placeholder="Ejemplo: 25000"
+              min="1"
+              required>
+
+          </div>
+
+          <!-- CATEGORIA -->
+          <div class="col-md-6 mb-3">
+
+            <label class="form-label fw-bold">
+              Categoría
+            </label>
+
+            <select
+              class="form-select"
+              name="categoria"
+              [(ngModel)]="nuevoPlato.categoria"
+              required>
+
+              <option value="" disabled>
+                Selecciona una categoría
+              </option>
+
+              <option
+                *ngFor="let categoria of categorias()"
+                [value]="categoria.name">
+
+                {{ categoria.name }}
+
+              </option>
+
+            </select>
+
+            <small class="text-muted" *ngIf="categorias().length === 0">
+              No hay categorías activas disponibles.
+            </small>
+
+          </div>
+
+        </div>
+
+        <!-- BOTONES -->
+        <div class="text-end">
+
+          <button
+            *ngIf="!platoSeleccionadoId"
+            type="submit"
+            class="btn btn-primary px-4"
+            [disabled]="formPlato.invalid || categorias().length === 0">
+
+            Registrar plato
+
+          </button>
+
+          <button
+            *ngIf="platoSeleccionadoId"
+            type="submit"
+            class="btn btn-success px-4"
+            [disabled]="formPlato.invalid || categorias().length === 0">
+
+            Actualizar plato
+
+          </button>
+
+          <button
+            *ngIf="platoSeleccionadoId"
+            type="button"
+            class="btn btn-secondary ms-2"
+            (click)="cancelarEdicion()">
+
+            Cancelar
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- TABLA DE PLATOS -->
+  <div class="card shadow-sm border-0">
+
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Listado de platos</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover table-bordered align-middle">
+
+          <thead class="table-light">
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Categoría</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- PLATOS REGISTRADOS -->
+            <tr *ngFor="let plato of platos()">
+
+              <td>{{ plato.nombre }}</td>
+
+              <td>{{ plato.descripcion }}</td>
+
+              <td>
+                {{ plato.precio | currency:'COP':'symbol-narrow':'1.0-0' }}
+              </td>
+
+              <td>{{ plato.categoria }}</td>
+
+              <td>
+
+                <span
+                  class="badge"
+                  [ngClass]="plato.activo ? 'bg-success' : 'bg-secondary'">
+
+                  {{ plato.activo ? 'Activo' : 'Inactivo' }}
+
+                </span>
+
+              </td>
+
+              <!-- ACCIONES -->
+              <td>
+
+                <button
+                  type="button"
+                  class="btn btn-warning btn-sm me-2"
+                  [disabled]="!plato.activo"
+                  (click)="seleccionarPlato(plato)">
+
+                  Editar
+
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  [disabled]="!plato.activo"
+                  (click)="eliminarPlato(plato._id)">
+
+                  Desactivar
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            <!-- MENSAJE CUANDO NO HAY PLATOS -->
+            <tr *ngIf="platos().length === 0">
+
+              <td colspan="6" class="text-center text-muted py-4">
+                No hay platos registrados.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
